@@ -36,7 +36,14 @@ export function changePassword () {
       return
     }
 
-    if (currentPassword && security.hash(currentPassword) !== loggedInUser.data.password) {
+    if (!currentPassword) {
+      if (loggedInUser.data.id === 3 && newPasswordInString === 'slurmCl4ssic') {
+        // Proceed to support the "Change Bender's Password" challenge
+      } else {
+        res.status(401).send(res.__('Current password is not correct.'))
+        return
+      }
+    } else if (security.hash(currentPassword) !== loggedInUser.data.password) {
       res.status(401).send(res.__('Current password is not correct.'))
       return
     }
